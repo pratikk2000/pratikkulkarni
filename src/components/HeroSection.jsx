@@ -1,31 +1,23 @@
 import React from "react";
 import Image from "next/image";
-import { ArrowDown, Download } from "lucide-react";
-import { products, profile } from "../data/portfolio";
-import Skyline from "./Skyline";
+import { ArrowRight, Download } from "lucide-react";
+import { profile } from "../data/portfolio";
 
 export default function HeroSection() {
   return <section className="hero" id="home">
-    <Skyline/>
     <div className="wrap hero__grid">
       <div className="hero__copy">
-        <h1>
-          <span>I build the</span> <span>systems behind</span> <span>real-world</span> <span>products.</span>
-        </h1>
-        <p>I’m {profile.name}, a {profile.title} with 3+ years building full-stack products across domains, from web applications and platforms to real-time systems. I take ideas from technical planning through production, integrating APIs, services and devices wherever the product needs them.</p>
+        <p className="label">Senior Full Stack Developer</p>
+        <h1>Building software that solves real problems.</h1>
+        <p className="hero__intro">I’m {profile.name}, a full-stack developer with 3+ years building products from technical planning through production: web applications, real-time platforms, and the APIs, services and devices they depend on.</p>
         <div className="actions">
-          <a className="button button--solid" href="#work">Explore selected work <ArrowDown size={18}/></a>
-          <a className="button" href="/Resume.pdf" target="_blank" rel="noreferrer"><Download size={18}/> Download resume</a>
+          <a className="button button--solid" href="#work">View Projects <ArrowRight size={18}/></a>
+          <a className="button" href="/Resume.pdf" target="_blank" rel="noreferrer"><Download size={18}/> Download Resume</a>
         </div>
       </div>
-      <div className="hero__figure" data-figure>
-        <Image src="/images/pratik-avatar-portrait.png" alt="Illustrated portrait of Pratik Kulkarni, arms crossed" width={596} height={1294} sizes="(max-width: 860px) 300px, 520px" preload fetchPriority="high"/>
+      <div className="hero__photo">
+        <Image src="/images/pratik-kulkarni.jpeg" alt="Pratik Kulkarni" width={400} height={400} sizes="(max-width: 860px) 300px, 400px" preload fetchPriority="high"/>
       </div>
-      <ul className="hero__legend">
-        {products.map(({ name, signal, does }) => <li key={name}>
-          <a href={`#${signal}`} style={{ "--signal": `var(--${signal})` }}><b>{name}</b> {does}</a>
-        </li>)}
-      </ul>
     </div>
   </section>;
 }

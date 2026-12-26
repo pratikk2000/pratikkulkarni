@@ -1,9 +1,9 @@
-import { Archivo } from "next/font/google";
+import { Inter } from "next/font/google";
 import { profile } from "../src/data/portfolio";
 import { siteUrl } from "../src/data/site";
 import "../src/styles.css";
 
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -43,7 +43,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#08080d",
+  themeColor: "#080D18",
   width: "device-width",
   initialScale: 1,
 };
@@ -66,12 +66,25 @@ const personSchema = {
   sameAs: [profile.linkedin],
 };
 
+// Refreshing the home page starts at the top, instead of the last section visited. The browser
+// restores the old position around the load event, so this goes back to the top until shortly
+// after it, or until the visitor starts scrolling. Shared links such as /#work are not affected.
+const startAtTop = `if (location.pathname === "/" && performance.getEntriesByType("navigation")[0]?.type === "reload") {
+  if (location.hash) history.replaceState(history.state, "", "/" + location.search);
+  const top = () => scrollTo({ top: 0, behavior: "instant" });
+  const stop = () => removeEventListener("scroll", top);
+  addEventListener("scroll", top);
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) => addEventListener(type, stop, { once: true, passive: true }));
+  addEventListener("load", () => { top(); setTimeout(stop, 300); }, { once: true });
+}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       {/* Browser extensions add attributes to these tags before React starts; that is not a bug here. */}
       <head suppressHydrationWarning/>
       <body suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: startAtTop }}/>
         {children}
         <script
           type="application/ld+json"

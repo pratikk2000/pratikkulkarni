@@ -51,7 +51,7 @@ export default function AlarmPanel() {
     </svg>
     <div className="alarm__bar">
       <p><b>{message}</b><span>{status === "alert" ? "SMS and email sent" : status === "acknowledged" ? "Ready to reset" : "Listening for events"}</span></p>
-      <button type="button" className="button button--signal" onClick={() => { setManual(true); advance(); }}>{action[status]}</button>
+      <button type="button" className="button button--small" onClick={() => { setManual(true); advance(); }}>{action[status]}</button>
     </div>
   </div>;
 }

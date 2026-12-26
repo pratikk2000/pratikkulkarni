@@ -7,57 +7,95 @@ export const profile = {
 };
 
 export const navigation = [
-  ["Work", "#work"],
-  ["Experience", "#leadership"],
-  ["Award", "#award"],
-  ["Toolkit", "#toolkit"],
-  ["Education", "#education"],
-  ["Contact", "#contact"],
+  ["Home", "home"],
+  ["Projects", "work"],
+  ["Expertise", "capabilities"],
+  ["Experience", "leadership"],
+  ["Skills", "toolkit"],
+  ["Education", "education"],
+  ["Contact", "contact"],
 ];
 
+// `slug` is the case study address. Add `demo: "https://..."` to a project to show a Live Demo link.
 export const projects = [
   {
     name: "GIntiAI",
+    slug: "gintiai",
+    period: "Feb 2024 to now",
+    details: [
+      "Real-time dashboard for customer footfall, gender demographics and group counts",
+      "Two custom IoT devices integrated in coordination with OEMs",
+      "MQTT data ingestion from devices",
+      "Device settings configured through CMS Admin",
+      "Delivery from backend APIs through frontend integration to production deployment",
+    ],
     signal: "people",
     does: "counts people",
     category: "Retail analytics and IoT",
     kind: "Professional",
     summary: "A real-time retail analytics platform for customer footfall, gender demographics and group counts.",
     contribution: "Managed major delivery across backend APIs, frontend integration and production deployment. Integrated two custom IoT devices, coordinated with OEMs, implemented MQTT data ingestion and device configuration through CMS Admin.",
-    stack: ["React", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "MQTT", "InfluxDB", "Docker", "Device integrations", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "MQTT", "InfluxDB", "Docker", "Deployment", "Device integrations", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
   },
   {
     name: "NetraAI",
+    slug: "netraai",
+    period: "Jan 2024 to now",
+    details: [
+      "Monitoring interfaces for connected surveillance camera image feeds",
+      "Integrations with multiple camera OEMs",
+      "Reporting and ticket management",
+      "Time-lapse features",
+      "Backend API integration, storage and deployment",
+    ],
     signal: "camera",
     does: "monitors cameras",
     category: "Camera monitoring",
     kind: "Professional",
     summary: "A platform for managing connected surveillance camera image feeds and monitoring workflows.",
     contribution: "Contributed camera OEM integrations, monitoring interfaces, backend APIs, reporting, ticket management and time-lapse features. Worked across frontend, backend, storage and deployment.",
-    stack: ["React", "Redux", "Python", "FastAPI", "RabbitMQ", "MongoDB", "MinIO / S3", "PostgreSQL", "Docker", "Camera integration", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "RabbitMQ", "MongoDB", "MinIO / S3", "PostgreSQL", "Docker", "Deployment", "Camera integration", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
   },
   {
     name: "SentrixAI",
+    slug: "sentrixai",
+    period: "Oct 2023 to now",
+    details: [
+      "Processing of intrusion events from connected security panels",
+      "Real-time alert interfaces",
+      "Alert acknowledgement and reset workflows",
+      "SMS and email notifications to support response",
+    ],
     signal: "alarm",
     does: "raises alarms",
     category: "Real-time alert monitoring",
     kind: "Professional",
     summary: "An alert monitoring system for intrusion panels connected and configured through CMS Admin.",
     contribution: "Contributed to security event processing, real-time alert interfaces and backend services. Built alert acknowledgement and reset workflows, with SMS and email notifications to support response.",
-    stack: ["React", "Redux", "Python", "FastAPI", "WebSocket", "PostgreSQL", "RabbitMQ", "Docker", "Intrusion panel integration", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "WebSocket", "PostgreSQL", "RabbitMQ", "Docker", "Intrusion panel integration", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
   },
   {
     name: "CMS Admin",
+    slug: "cms-admin",
+    period: "Aug 2023 to now",
+    details: [
+      "Configuration of cameras, intrusion panels and people-counting devices",
+      "System-wide dashboards",
+      "Reports and device management workflows",
+      "Administration layer for the connected products, including SentrixAI",
+    ],
     signal: "config",
     does: "configures them all",
     category: "Central device configuration",
     kind: "Professional",
     summary: "A centralized administration portal to configure cameras, intrusion panels and people-counting devices.",
     contribution: "Developed device configuration interfaces, dashboards, reports and management workflows. The portal provides the administration layer for connected products, including panels monitored by SentrixAI.",
-    stack: ["React", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "Docker", "MongoDB", "Device integrations", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "Docker", "MongoDB", "Device integrations", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
   },
   {
     name: "YourHelp",
+    slug: "yourhelp",
+    flow: [["Donors"], ["NGOs", "Orphanages", "Old-age homes"]],
     category: "Community support platform",
     kind: "Final year project, 2022",
     summary: "A web-based donation and social-help platform connecting donors with NGOs, orphanages, old-age homes and other social-service organisations through a shared system.",
@@ -69,10 +107,13 @@ export const projects = [
       "Donation requests, records and reports",
       "Organisation information and contact details to help donors choose causes",
     ],
-    stack: ["React", "Node.js", "MongoDB"],
+    stack: ["React.js", "Node.js", "MongoDB"],
   },
   {
-    name: "Online Blood Bank Management System",
+    name: "BloodConnect",
+    formalName: "Online Blood Bank Management System",
+    slug: "bloodconnect",
+    flow: [["Donors", "Blood banks"], ["Hospitals", "Recipients"]],
     category: "Healthcare information system",
     kind: "Final year project, 2019",
     summary: "A centralized web platform concept to improve coordination between donors, blood banks, hospitals and recipients in Aurangabad.",
@@ -88,7 +129,10 @@ export const projects = [
     stack: ["HTML", "CSS", "JavaScript", "MySQL", "PHP"],
   },
   {
-    name: "Impact of Social Media on Student",
+    name: "Impact of Social Media on Students",
+    slug: "social-media-impact",
+    flow: [["274 survey records", "13 attributes"], ["Logistic Regression", "Random Forest"]],
+    flowCore: "Data analysis",
     category: "Machine learning and educational research",
     kind: "Academic project, 2021",
     summary: "A machine learning-based study of social media use and its relationship to students’ personal lives, behaviour and academic performance.",
@@ -104,18 +148,34 @@ export const projects = [
   },
 ];
 
+const nonTechnical = new Set(["Device integrations", "Camera integration", "Intrusion panel integration", "OEM coordination", "Git", "GitHub", "Postman", "Deployment", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"]);
+/** The languages, frameworks and services in a project's stack, without practices and general tools. */
+export const technologies = ({ stack }) => stack.filter((item) => !nonTechnical.has(item));
+
 export const products = projects.filter(({ signal }) => signal);
 export const academicProjects = projects.filter(({ signal }) => !signal);
 
 // Skill names match the names used in each project's `stack`, so the toolkit can highlight them.
 export const skillGroups = [
-  ["Frontend", ["React", "Redux", "JavaScript", "HTML", "CSS", "Bootstrap"]],
+  ["Frontend", ["React.js", "Redux", "JavaScript", "HTML", "CSS", "Bootstrap"]],
   ["Backend and APIs", ["Python", "FastAPI", "Node.js", "REST APIs", "PHP"]],
-  ["Data and storage", ["PostgreSQL", "MySQL", "MongoDB", "InfluxDB", "MinIO / S3"]],
+  ["Databases and storage", ["PostgreSQL", "MySQL", "MongoDB", "InfluxDB", "MinIO / S3"]],
   ["Messaging and integrations", ["RabbitMQ", "MQTT", "WebSocket", "Device integrations", "Camera integration", "Intrusion panel integration", "OEM coordination"]],
-  ["Delivery", ["Docker", "Git", "GitHub", "Postman", "Production support"]],
+  ["DevOps and tools", ["Docker", "Deployment", "Git", "GitHub", "Postman", "Production support"]],
   ["Engineering leadership", ["Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"]],
   ["Machine learning and data", ["Machine Learning", "Data analysis", "Logistic Regression", "Random Forest", "Google Forms"]],
+];
+
+export const responsibilities = [
+  "End-to-end feature ownership",
+  "Full-stack development",
+  "Technical decision-making",
+  "Complex problem-solving",
+  "Backend and frontend architecture",
+  "Third-party and hardware integrations",
+  "Production deployments",
+  "Junior developer guidance",
+  "Vendor and OEM coordination",
 ];
 
 export const roles = [
@@ -145,12 +205,18 @@ export const education = [
   {
     dates: "2019 to 2022",
     title: "B.Tech, Computer Science & Engineering",
-    detail: "Deogiri Institute of Engineering and Management Studies · 8.23/10 CGPA",
+    awardedBy: "DBATU",
+    detail: "Deogiri Institute of Engineering and Management Studies",
+    grade: "8.23/10 CGPA",
+    study: "Data structures and algorithms, database systems, computer networks, operating systems, software engineering, web technologies, AI and machine learning, computer architecture and distributed systems.",
   },
   {
     dates: "2016 to 2019",
     title: "Diploma, Computer Engineering",
-    detail: "MGM’s Polytechnic · 80.50%",
+    awardedBy: "MSBTE",
+    detail: "MGM’s Polytechnic",
+    grade: "80.50%",
+    study: "Programming, data structures, database systems, computer networks, web technology, software engineering, operating systems and computer hardware.",
   },
 ];
 
@@ -167,3 +233,12 @@ export const certifications = [
   "Cybersecurity Fundamentals",
   "Java and Python Full-stack Development and Manual Testing",
 ];
+
+export const publication = {
+  title: "Online Blood Bank Information System in Aurangabad",
+  detail: "Vol. 8, Issue 3, pp. 75–80 · ISSN 2278-1323 · 2019",
+  summary: "Co-authored proposal for a centralized web platform connecting blood donors, blood banks and hospitals.",
+  authors: "Chetana B. Bhagat, Abhishek L. Pophale, Pratik R. Kulkarni, Sauradh S. Mahalankar, Abhishek R. Sarode",
+};
+
+export const languages = [["English", "C2"], ["Hindi", "C2"], ["Marathi", "Native"]];

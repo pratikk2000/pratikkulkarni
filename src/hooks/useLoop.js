@@ -29,6 +29,8 @@ export function useLoop(ref, onFrame) {
     let frame;
     let last;
     const tick = (now) => {
+      // A frame can still arrive after the element is removed, when moving to another page.
+      if (!ref.current) return;
       const delta = last === undefined ? 0 : Math.min((now - last) / 1000, 0.05);
       last = now;
       elapsed.current += delta;
@@ -37,5 +39,5 @@ export function useLoop(ref, onFrame) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [inView]);
+  }, [inView, ref]);
 }

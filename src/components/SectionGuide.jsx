@@ -6,11 +6,13 @@ import { X } from "lucide-react";
 import { useActiveSection } from "../hooks/useActiveSection";
 
 const stops = {
+  highlights: ["Highlights", "The short version: experience, products, growth and recognition."],
   work: ["Selected work", "These are the real systems I helped build across IoT, APIs and product delivery."],
   leadership: ["Experience", "From responsive UI work to owning full-stack delivery and helping teams move together."],
-  award: ["Employee of the Year", "Recognized by Integrated Active Monitoring for performance and contribution."],
+  capabilities: ["Expertise", "From a single integration to complete ownership of a product."],
   toolkit: ["Toolkit", "The right tools, from interface to infrastructure, selected for the product problem."],
   education: ["Learning", "An engineering foundation that continues to grow through real product work."],
+  achievements: ["Achievements", "Recognition at work, published research and continued learning."],
 };
 
 // Tap the portrait for a note about the current section. The note only opens by itself on
@@ -44,7 +46,7 @@ export default function SectionGuide() {
       aria-expanded={open}
       onClick={() => setOpen((value) => !value)}
     >
-      <Image src="/poses/think.webp" alt="" width={191} height={509} unoptimized/>
+      <Image src="/images/pratik-kulkarni.jpeg" alt="" width={56} height={56}/>
     </button>
   </aside>;
 }

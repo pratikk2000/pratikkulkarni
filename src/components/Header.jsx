@@ -1,14 +1,21 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { navigation, profile } from "../data/portfolio";
 import { useActiveSection } from "../hooks/useActiveSection";
 
-export default function Header() {
+// Sections without a link of their own highlight the one before them.
+const withoutLink = { highlights: "home", achievements: "education" };
+
+/** `current` fixes the highlighted link on pages that are not the home page. */
+export default function Header({ current }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const header = useRef(null);
   const menuButton = useRef(null);
-  const active = useActiveSection();
+  const section = useActiveSection();
+  const active = current ?? withoutLink[section] ?? section;
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
@@ -18,21 +25,25 @@ export default function Header() {
       setMenuOpen(false);
       menuButton.current?.focus();
     };
-    const desktop = window.matchMedia("(min-width: 861px)");
-    document.body.classList.add("menu-open");
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onPointerDown = (event) => {
+      if (!header.current.contains(event.target)) setMenuOpen(false);
+    };
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
     desktop.addEventListener("change", closeMenu);
     return () => {
-      document.body.classList.remove("menu-open");
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
       desktop.removeEventListener("change", closeMenu);
     };
   }, [menuOpen]);
 
-  return <header className="topbar">
+  return <header className="topbar" ref={header}>
     <div className="wrap topbar__inner">
-      <a className="wordmark" href="#home" onClick={closeMenu}>{profile.name}</a>
+      <Link className="wordmark" href="/#home" aria-label={`${profile.name}, home`} onClick={closeMenu}><span aria-hidden="true">PK</span><b>{profile.name}</b></Link>
       <div className="topbar__actions">
+        <a className="button button--solid button--small" href={profile.mailto}>Hire Me</a>
         <button
           ref={menuButton}
           className="icon-button menu-button"
@@ -46,12 +57,12 @@ export default function Header() {
         </button>
       </div>
       <nav id="primary-navigation" className={menuOpen ? "navigation is-open" : "navigation"} aria-label="Main">
-        {navigation.map(([label, href]) => <a
+        {navigation.map(([label, id]) => <Link
           key={label}
-          href={href}
+          href={`/#${id}`}
           onClick={closeMenu}
-          aria-current={href === `#${active}` ? "true" : undefined}
-        >{label}</a>)}
+          aria-current={id === active ? "true" : undefined}
+        >{label}</Link>)}
       </nav>
     </div>
     <div className="topbar__progress" aria-hidden="true"/>

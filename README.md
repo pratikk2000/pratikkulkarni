@@ -1,6 +1,6 @@
 # Pratik Kulkarni: portfolio
 
-A one-page portfolio built with Next.js (App Router) and React. No UI or animation libraries: the motion is CSS, SVG and one canvas.
+A one-page portfolio built with Next.js (App Router) and React. No UI or animation libraries: the motion is CSS and SVG.
 
 ## Run locally
 
@@ -22,21 +22,20 @@ Google Fonts are downloaded at build time and served from the site itself, so th
 
 ## Where things are
 
-| What                                                                               | Where                                  |
-| ---------------------------------------------------------------------------------- | -------------------------------------- |
-| All text: projects, roles, skills, education, award, certifications, contact links | `src/data/portfolio.js`              |
-| Colours, type and layout                                                           | `src/styles.css` (tokens at the top) |
-| The live web behind the page                                                       | `src/components/WebCanvas.jsx`       |
-| The spider you can drag to scroll                                                  | `src/components/SpiderThread.jsx`    |
-| The city                                                                           | `src/components/Skyline.jsx`         |
-| The interactive project illustrations                                              | `src/components/visuals/`            |
-| The Employee of the Year section                                                   | `src/components/AwardSection.jsx`    |
-| Page metadata, social image, icon                                                  | `app/`                               |
-| Resume (linked from the hero's "Download resume" button)                           | `public/Resume.pdf`                  |
+| What | Where |
+| --- | --- |
+| Projects, roles, skills, education, award, publication, certifications, contact links | `src/data/portfolio.js` |
+| Section headings and introductions | The section's file in `src/components/` |
+| Capability cards | `src/components/CapabilitiesSection.jsx` |
+| Colours, type and layout | `src/styles.css` (tokens at the top) |
+| Project card and case study page | `src/components/ProjectCard.jsx`, `src/components/CaseStudy.jsx` |
+| Interactive project illustrations | `src/components/visuals/` |
+| Page metadata, social image, icon | `app/` |
+| Resume | `public/Resume.pdf` |
 
 The project illustrations use simulated data. They are not product screenshots.
 
-A product's `signal` in `portfolio.js` sets its colour everywhere, and picks its illustration in `ProjectsSection.jsx`. A project without a `signal` is listed under academic projects. To make a tool light up in the toolkit, use the same name in the project's `stack` and in `skillGroups`.
+Every project in `portfolio.js` gets a card and a case study at `/projects/<slug>`. A project with a `signal` is professional, and the signal picks its illustration in `ProjectVisual.jsx`. A project without one is academic and needs a `flow` for its diagram. Add `demo: "https://..."` to show a Live Demo link. To make a tool light up under Technical skills, use the same name in the project's `stack` and in `skillGroups`.
 
 ## Deploy
 
