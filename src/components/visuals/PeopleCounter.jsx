@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import { useLoop } from "../../hooks/useLoop";
+import { useLanguage } from "../../i18n/LanguageProvider";
 
 // A doorway seen from above. Walkers crossing the dashed line are counted, like the real devices do.
 const LINE = 200;
@@ -21,6 +22,7 @@ const place = ({ x, start, dir }, travelled = 0) => {
 };
 
 export default function PeopleCounter() {
+  const { term } = useLanguage();
   const root = useRef(null);
   const counts = useRef({ in: 0, out: 0, groups: 0 });
   const last = useRef([]);
@@ -50,7 +52,7 @@ export default function PeopleCounter() {
   });
 
   return <div className="visual people" ref={root}>
-    <svg viewBox="0 0 540 400" role="img" aria-label="Doorway seen from above, with people being counted as they cross a line">
+    <svg viewBox="0 0 540 400" role="img" aria-label={term("Doorway seen from above, with people being counted as they cross a line")}>
       <path className="people__wall" d={`M0 ${LINE}H120M420 ${LINE}H540`}/>
       <path className="people__line" data-line d={`M128 ${LINE}H412`}/>
       {walkers.map((walker) => <g key={walker.x} data-walker transform={`translate(${place(walker).join(" ")})`}>
@@ -62,9 +64,9 @@ export default function PeopleCounter() {
       </g>)}
     </svg>
     <dl className="people__counts">
-      <div><dt>In</dt><dd data-count="in">0</dd></div>
-      <div><dt>Out</dt><dd data-count="out">0</dd></div>
-      <div><dt>Groups</dt><dd data-count="groups">0</dd></div>
+      <div><dt>{term("In")}</dt><dd data-count="in">0</dd></div>
+      <div><dt>{term("Out")}</dt><dd data-count="out">0</dd></div>
+      <div><dt>{term("Groups")}</dt><dd data-count="groups">0</dd></div>
     </dl>
   </div>;
 }

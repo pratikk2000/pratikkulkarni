@@ -122,6 +122,8 @@ h3 { font-size: 1.15rem; font-weight: 620; }
 .wordmark b { font-weight: inherit; }
 .wordmark span { display: grid; width: 36px; height: 36px; border: 1px solid var(--line-strong); border-radius: var(--radius-small); background: var(--elevated); color: var(--accent); font-size: .85rem; font-weight: 700; letter-spacing: 0; place-items: center; }
 .topbar__actions { display: flex; order: 2; align-items: center; gap: 8px; }
+.language-toggle { display: flex; min-height: 40px; align-items: center; gap: 5px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--glass); color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; cursor: pointer; }
+.language-toggle span.is-active { color: var(--accent); }
 .navigation { display: flex; gap: 2px; }
 .navigation a { position: relative; padding: 10px 13px; color: var(--soft); font-size: .94rem; font-weight: 500; transition: color .2s; }
 .navigation a::after { position: absolute; right: 13px; bottom: 4px; left: 13px; height: 2px; border-radius: 1px; background: var(--accent); content: ""; transform: scaleX(0); transition: transform .3s var(--ease); }
@@ -373,7 +375,7 @@ h3 { font-size: 1.15rem; font-weight: 620; }
 }
 
 /* The compact menu starts here; Header.jsx closes it at the same width. */
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   .menu-button { display: grid; }
   .navigation { position: absolute; top: calc(100% + 8px); right: 0; display: none; width: min(100%, 320px); flex-direction: column; padding: 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
   .navigation.is-open { display: flex; }
@@ -401,6 +403,7 @@ h3 { font-size: 1.15rem; font-weight: 620; }
 }
 
 @media (max-width: 560px) {
+  .topbar__actions .button--small { display: none; }
   .actions .button { width: 100%; }
   .capabilities, .highlights { grid-template-columns: 1fr; }
   .toolkit__groups > div, .toolkit__groups > div:nth-child(n + 4) { grid-column: 1 / -1; }
@@ -412,6 +415,7 @@ h3 { font-size: 1.15rem; font-weight: 620; }
   .hub__core { width: 76px; height: 84px; padding: 0 8px; font-size: .925rem; }
   .hub__devices button { grid-template-columns: 1fr auto; gap: 10px; padding: 12px 10px; }
   .hub__devices button > svg { display: none; }
+  .hub__devices b { font-size: .92rem; }
   .alarm__bar .button { width: 100%; }
   .education .award { grid-template-columns: 1fr; gap: 12px; }
   .guide { right: 14px; bottom: 14px; }

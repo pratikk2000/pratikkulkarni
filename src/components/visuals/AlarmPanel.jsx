@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion, useInView } from "../../hooks/useLoop";
+import { useLanguage } from "../../i18n/LanguageProvider";
 
 const zones = [
   { name: "Entrance", x: 20, y: 20, w: 190, h: 150 },
@@ -16,6 +17,7 @@ const wait = { armed: 2600, alert: 5200, acknowledged: 2800 };
 const action = { armed: "Trigger alert", alert: "Acknowledge", acknowledged: "Reset panel" };
 
 export default function AlarmPanel() {
+  const { term } = useLanguage();
   const root = useRef(null);
   const inView = useInView(root);
   const [{ status, turn }, setPanel] = useState({ status: "armed", turn: 0 });
@@ -35,23 +37,23 @@ export default function AlarmPanel() {
   }, [inView, manual, status, turn]);
 
   const message = {
-    armed: "All zones armed",
-    alert: `Intrusion: ${zone.name}`,
-    acknowledged: `Acknowledged: ${zone.name}`,
+    armed: term("All zones armed"),
+    alert: `${term("Intrusion")}: ${term(zone.name)}`,
+    acknowledged: `${term("Acknowledged")}: ${term(zone.name)}`,
   }[status];
 
   return <div className="visual alarm" data-status={status} ref={root}>
-    <svg viewBox="0 0 540 340" role="img" aria-label="Floor plan of a protected site with five alarm zones">
+    <svg viewBox="0 0 540 340" role="img" aria-label={term("Floor plan of a protected site with five alarm zones")}>
       {zones.map(({ name, x, y, w, h }) => <g key={name} className={name === zone.name && status !== "armed" ? "alarm__zone is-hit" : "alarm__zone"}>
         <rect x={x} y={y} width={w} height={h}/>
-        <text x={x + 16} y={y + 30}>{name}</text>
+        <text x={x + 16} y={y + 30}>{term(name)}</text>
         <circle className="alarm__ring" cx={x + w / 2} cy={y + h / 2 + 12} r="12"/>
         <circle className="alarm__sensor" cx={x + w / 2} cy={y + h / 2 + 12} r="7"/>
       </g>)}
     </svg>
     <div className="alarm__bar">
-      <p><b>{message}</b><span>{status === "alert" ? "SMS and email sent" : status === "acknowledged" ? "Ready to reset" : "Listening for events"}</span></p>
-      <button type="button" className="button button--small" onClick={() => { setManual(true); advance(); }}>{action[status]}</button>
+      <p><b>{message}</b><span>{term(status === "alert" ? "SMS and email sent" : status === "acknowledged" ? "Ready to reset" : "Listening for events")}</span></p>
+      <button type="button" className="button button--small" onClick={() => { setManual(true); advance(); }}>{term(action[status])}</button>
     </div>
   </div>;
 }

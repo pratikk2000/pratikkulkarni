@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import AchievementsSection from "./components/AchievementsSection";
 import CapabilitiesSection from "./components/CapabilitiesSection";
@@ -11,10 +13,12 @@ import LeadershipSection from "./components/LeadershipSection";
 import ProjectsSection from "./components/ProjectsSection";
 import SectionGuide from "./components/SectionGuide";
 import ToolkitSection from "./components/ToolkitSection";
+import { useLanguage } from "./i18n/LanguageProvider";
 
 export default function App() {
+  const { t } = useLanguage();
   return <>
-    <a className="skip-link" href="#main">Skip to content</a>
+    <a className="skip-link" href="#main">{t("skip")}</a>
     <Header/>
     <main id="main" tabIndex={-1}>
       <HeroSection/>

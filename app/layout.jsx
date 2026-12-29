@@ -1,6 +1,7 @@
 import { Inter } from "next/font/google";
 import { profile } from "../src/data/portfolio";
 import { siteUrl } from "../src/data/site";
+import { LanguageProvider } from "../src/i18n/LanguageProvider";
 import "../src/styles.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -55,7 +56,7 @@ const personSchema = {
   jobTitle: "Senior Full-Stack Developer",
   email: `mailto:${profile.email}`,
   url: siteUrl,
-  image: new URL("/images/pratik-kulkarni.jpeg", siteUrl).href,
+  image: new URL("/images/pratik-kulkarni.png", siteUrl).href,
   worksFor: { "@type": "Organization", name: "Integrated Active Monitoring Pvt. Ltd." },
   address: {
     "@type": "PostalAddress",
@@ -85,7 +86,7 @@ export default function RootLayout({ children }) {
       <head suppressHydrationWarning/>
       <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: startAtTop }}/>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

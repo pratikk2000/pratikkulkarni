@@ -19,7 +19,7 @@ export const navigation = [
 // `slug` is the case study address. Add `demo: "https://..."` to a project to show a Live Demo link.
 export const projects = [
   {
-    name: "GIntiAI",
+    name: "GintiAI",
     slug: "gintiai",
     period: "Feb 2024 to now",
     details: [

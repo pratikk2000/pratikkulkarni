@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import { Cpu, Database, Layers3, MessagesSquare, Network, Plug, Server, ServerCog, Users } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 const capabilities = [
   [Layers3, "Full-Stack Engineering", "Product features carried from React interfaces through services and data to production."],
@@ -14,18 +17,32 @@ const capabilities = [
 ];
 
 export default function CapabilitiesSection() {
+  const { locale, t } = useLanguage();
+  const deCapabilities = [
+    ["Full-Stack-Entwicklung", "Produktfunktionen von React-Oberflächen über Dienste und Daten bis zur Produktion."],
+    ["Backend-Entwicklung", "Python- und FastAPI-Dienste sowie datenbankgestützte Workflows."],
+    ["Systemarchitektur", "Lösungsdesign und technische Entscheidungen für vernetzte Produkte."],
+    ["API-Entwicklung", "REST-APIs sowie Integration von Drittanbieter-APIs und -Diensten."],
+    ["Datenbankdesign", "Relationale und dokumentenbasierte Daten mit PostgreSQL, MySQL und MongoDB."],
+    ["Geräteintegration", "Kameras, Einbruchmeldezentralen und Personen-Zählgeräte in Abstimmung mit OEMs."],
+    ["Messaging-Systeme", "RabbitMQ, MQTT und WebSocket für Gerätedaten und Echtzeit-Alarme."],
+    ["Deployment und Wartung", "Docker-Deployments, Produktionssupport und Fehlersuche."],
+    ["Technische Führung", "Technische Planung, Teamkoordination und Anleitung für Junior-Entwickler."],
+  ];
   return <section id="capabilities" className="section section--alt">
     <div className="wrap">
       <div className="section-head">
-        <h2>Expertise and services</h2>
-        <p>What I can take on, from a single integration to a complete product.</p>
+        <h2>{t("expertiseTitle")}</h2>
+        <p>{t("expertiseIntro")}</p>
       </div>
       <ul className="capabilities">
-        {capabilities.map(([Icon, title, text]) => <li className="card" key={title}>
+        {capabilities.map(([Icon, title, text], index) => {
+          const [deTitle, deText] = locale === "de" ? deCapabilities[index] : [title, text];
+          return <li className="card" key={title}>
           <Icon size={24} strokeWidth={1.6} aria-hidden="true"/>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </li>)}
+          <h3>{locale === "de" ? deTitle : title}</h3>
+          <p>{locale === "de" ? deText : text}</p>
+        </li>})}
       </ul>
     </div>
   </section>;

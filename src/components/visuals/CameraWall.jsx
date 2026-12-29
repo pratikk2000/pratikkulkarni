@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import { useLoop } from "../../hooks/useLoop";
+import { useLanguage } from "../../i18n/LanguageProvider";
 
 const START = 9 * 60;
 const clock = (minutes) =>
@@ -17,6 +18,7 @@ const lighting = (minutes) => {
 const offline = (minutes) => minutes > 13 * 60 && minutes < 16.5 * 60;
 
 export default function CameraWall() {
+  const { term } = useLanguage();
   const root = useRef(null);
   const slider = useRef(null);
   const minutes = useRef(START);
@@ -39,7 +41,7 @@ export default function CameraWall() {
   });
 
   return <div className="visual cameras" ref={root} style={lighting(START)}>
-    <div className="cameras__grid" role="img" aria-label="Four camera views whose light and shadows change with the time of day">
+    <div className="cameras__grid" role="img" aria-label={term("Four camera views whose light and shadows change with the time of day")}>
       <svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice">
         <rect className="cam-ground" width="200" height="130"/>
         <path className="cam-mark" d="M30 0V52M70 0V52M110 0V52M150 0V52M30 130V88M70 130V88M110 130V88M150 130V88"/>
@@ -69,12 +71,12 @@ export default function CameraWall() {
         <path className="cam-building" d="M0 0H62V130H0ZM138 0H200V130H138Z"/>
         <g><rect className="cam-shadow" x="56" y="60" width="88" height="8"/><rect className="cam-gate" x="56" y="60" width="88" height="8" rx="2"/></g>
         <path className="cam-lost" d="M0 0H200V130H0Z"/>
-        <text className="cam-ticket" x="100" y="60">No image</text>
-        <text className="cam-ticket" x="100" y="82">Ticket raised</text>
+        <text className="cam-ticket" x="100" y="60">{term("No image")}</text>
+        <text className="cam-ticket" x="100" y="82">{term("Ticket raised")}</text>
       </svg>
     </div>
     <div className="cameras__time">
-      <label htmlFor="camera-time">Time-lapse</label>
+      <label htmlFor="camera-time">{term("Time-lapse")}</label>
       <input
         ref={slider}
         id="camera-time"
