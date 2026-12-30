@@ -10,15 +10,13 @@ export default async function OpenGraphImage() {
   const photo = await readFile(join(process.cwd(), "public/images/pratik-kulkarni.png"), "base64");
 
   return new ImageResponse(
-    <div style={{ display: "flex", width: "100%", height: "100%", alignItems: "center", justifyContent: "space-between", padding: "0 80px", background: "linear-gradient(135deg, #0C1422, #080D18)", color: "#F8FAFC" }}>
-      <div style={{ display: "flex", flexDirection: "column", width: 600 }}>
-        <div style={{ fontSize: 26, letterSpacing: 2, color: "#22D3EE" }}>Senior Full-Stack Developer</div>
+    <div style={{ display: "flex", width: "100%", height: "100%", alignItems: "center", justifyContent: "space-between", paddingLeft: 72, background: "#fef7e8", color: "#17191a" }}>
+      <div style={{ display: "flex", flexDirection: "column", width: 500 }}>
+        <div style={{ fontSize: 26, color: "#0f5c42" }}>Senior Full-Stack Developer</div>
         <div style={{ marginTop: 20, fontSize: 76, lineHeight: 1.1, letterSpacing: -2 }}>Pratik Kulkarni</div>
-        <div style={{ marginTop: 26, fontSize: 34, lineHeight: 1.4, color: "#A1AAB8" }}>Building software that solves real problems.</div>
+        <div style={{ marginTop: 26, fontSize: 34, lineHeight: 1.4, color: "#4a4f4c" }}>Building software that solves real problems.</div>
       </div>
-      <div style={{ display: "flex", padding: 14, borderRadius: 24, border: "1px solid rgba(255,255,255,0.14)", background: "#101827" }}>
-        <img alt="" src={`data:image/png;base64,${photo}`} width={360} height={360} style={{ borderRadius: 14 }}/>
-      </div>
+      <img alt="" src={`data:image/png;base64,${photo}`} width={630} height={630}/>
     </div>,
     size,
   );

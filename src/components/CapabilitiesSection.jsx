@@ -1,19 +1,18 @@
 "use client";
 
 import React from "react";
-import { Cpu, Database, Layers3, MessagesSquare, Network, Plug, Server, ServerCog, Users } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageProvider";
 
 const capabilities = [
-  [Layers3, "Full-Stack Engineering", "Product features carried from React interfaces through services and data to production."],
-  [Server, "Backend Development", "Python and FastAPI services and database-backed workflows."],
-  [Network, "System Architecture", "Solution design and technical decisions across connected products."],
-  [Plug, "API Development", "REST APIs, plus integration of third-party APIs and services."],
-  [Database, "Database Design", "Relational and document data with PostgreSQL, MySQL and MongoDB."],
-  [Cpu, "Device Integrations", "Cameras, intrusion panels and people-counting devices, coordinated with OEMs."],
-  [MessagesSquare, "Messaging Systems", "RabbitMQ, MQTT and WebSocket for device data and real-time alerts."],
-  [ServerCog, "Deployment & Maintenance", "Docker deployments, production support and troubleshooting."],
-  [Users, "Technical Leadership", "Technical planning, team coordination and guidance for junior developers."],
+  ["Full-Stack Engineering", "Product features carried from React interfaces through services and data to production."],
+  ["Backend Development", "Python and FastAPI services and database-backed workflows."],
+  ["System Architecture", "Solution design and technical decisions across connected products."],
+  ["API Development", "REST APIs, plus integration of third-party APIs and services."],
+  ["Database Design", "Relational and document data with PostgreSQL, MySQL and MongoDB."],
+  ["Device Integrations", "Cameras, intrusion panels and people-counting devices, coordinated with OEMs."],
+  ["Messaging Systems", "RabbitMQ, MQTT and WebSocket for device data and real-time alerts."],
+  ["Deployment & Maintenance", "Docker deployments, production support and troubleshooting."],
+  ["Technical Leadership", "Leading and guiding a team of 15, with planning across departments."],
 ];
 
 export default function CapabilitiesSection() {
@@ -27,7 +26,7 @@ export default function CapabilitiesSection() {
     ["Geräteintegration", "Kameras, Einbruchmeldezentralen und Personen-Zählgeräte in Abstimmung mit OEMs."],
     ["Messaging-Systeme", "RabbitMQ, MQTT und WebSocket für Gerätedaten und Echtzeit-Alarme."],
     ["Deployment und Wartung", "Docker-Deployments, Produktionssupport und Fehlersuche."],
-    ["Technische Führung", "Technische Planung, Teamkoordination und Anleitung für Junior-Entwickler."],
+    ["Technische Führung", "Leitung und Anleitung eines Teams mit 15 Personen, mit abteilungsübergreifender Planung."],
   ];
   return <section id="capabilities" className="section section--alt">
     <div className="wrap">
@@ -35,15 +34,9 @@ export default function CapabilitiesSection() {
         <h2>{t("expertiseTitle")}</h2>
         <p>{t("expertiseIntro")}</p>
       </div>
-      <ul className="capabilities">
-        {capabilities.map(([Icon, title, text], index) => {
-          const [deTitle, deText] = locale === "de" ? deCapabilities[index] : [title, text];
-          return <li className="card" key={title}>
-          <Icon size={24} strokeWidth={1.6} aria-hidden="true"/>
-          <h3>{locale === "de" ? deTitle : title}</h3>
-          <p>{locale === "de" ? deText : text}</p>
-        </li>})}
-      </ul>
+      <dl className="pairs pairs--three">
+        {(locale === "de" ? deCapabilities : capabilities).map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
+      </dl>
     </div>
   </section>;
 }

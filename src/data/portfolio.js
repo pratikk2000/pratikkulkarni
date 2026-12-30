@@ -35,7 +35,7 @@ export const projects = [
     kind: "Professional",
     summary: "A real-time retail analytics platform for customer footfall, gender demographics and group counts.",
     contribution: "Managed major delivery across backend APIs, frontend integration and production deployment. Integrated two custom IoT devices, coordinated with OEMs, implemented MQTT data ingestion and device configuration through CMS Admin.",
-    stack: ["React.js", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "MQTT", "InfluxDB", "Docker", "Deployment", "Device integrations", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "MQTT", "InfluxDB", "Docker", "Deployment", "Device integrations", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning"],
   },
   {
     name: "NetraAI",
@@ -54,7 +54,7 @@ export const projects = [
     kind: "Professional",
     summary: "A platform for managing connected surveillance camera image feeds and monitoring workflows.",
     contribution: "Contributed camera OEM integrations, monitoring interfaces, backend APIs, reporting, ticket management and time-lapse features. Worked across frontend, backend, storage and deployment.",
-    stack: ["React.js", "Redux", "Python", "FastAPI", "RabbitMQ", "MongoDB", "MinIO / S3", "PostgreSQL", "Docker", "Deployment", "Camera integration", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "RabbitMQ", "MongoDB", "MinIO / S3", "PostgreSQL", "Docker", "Deployment", "Camera integration", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning"],
   },
   {
     name: "SentrixAI",
@@ -72,7 +72,7 @@ export const projects = [
     kind: "Professional",
     summary: "An alert monitoring system for intrusion panels connected and configured through CMS Admin.",
     contribution: "Contributed to security event processing, real-time alert interfaces and backend services. Built alert acknowledgement and reset workflows, with SMS and email notifications to support response.",
-    stack: ["React.js", "Redux", "Python", "FastAPI", "WebSocket", "PostgreSQL", "RabbitMQ", "Docker", "Intrusion panel integration", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "WebSocket", "PostgreSQL", "RabbitMQ", "Docker", "Intrusion panel integration", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning"],
   },
   {
     name: "CMS Admin",
@@ -90,7 +90,7 @@ export const projects = [
     kind: "Professional",
     summary: "A centralized administration portal to configure cameras, intrusion panels and people-counting devices.",
     contribution: "Developed device configuration interfaces, dashboards, reports and management workflows. The portal provides the administration layer for connected products, including panels monitored by SentrixAI.",
-    stack: ["React.js", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "Docker", "MongoDB", "Device integrations", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "Docker", "MongoDB", "Device integrations", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning"],
   },
   {
     name: "YourHelp",
@@ -107,7 +107,7 @@ export const projects = [
       "Donation requests, records and reports",
       "Organisation information and contact details to help donors choose causes",
     ],
-    stack: ["React.js", "Node.js", "MongoDB"],
+    stack: ["React.js", "Bootstrap", "Node.js", "Express", "MongoDB"],
   },
   {
     name: "BloodConnect",
@@ -148,7 +148,7 @@ export const projects = [
   },
 ];
 
-const nonTechnical = new Set(["Device integrations", "Camera integration", "Intrusion panel integration", "OEM coordination", "Git", "GitHub", "Postman", "Deployment", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"]);
+const nonTechnical = new Set(["Device integrations", "Camera integration", "Intrusion panel integration", "OEM coordination", "Git", "GitHub", "Postman", "Deployment", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning"]);
 /** The languages, frameworks and services in a project's stack, without practices and general tools. */
 export const technologies = ({ stack }) => stack.filter((item) => !nonTechnical.has(item));
 
@@ -162,7 +162,8 @@ export const skillGroups = [
   ["Databases and storage", ["PostgreSQL", "MySQL", "MongoDB", "InfluxDB", "MinIO / S3"]],
   ["Messaging and integrations", ["RabbitMQ", "MQTT", "WebSocket", "Device integrations", "Camera integration", "Intrusion panel integration", "OEM coordination"]],
   ["DevOps and tools", ["Docker", "Deployment", "Git", "GitHub", "Postman", "Production support"]],
-  ["Engineering leadership", ["Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration"]],
+  ["Leadership and management", ["Leadership", "Team management", "Problem solving", "Cross-department planning", "Team coordination", "Mentoring", "Technical planning", "Solution design", "Cross-functional collaboration"]],
+  ["Requirements", ["FRD (Functional Requirements Document)", "Requirement gathering", "Requirement analysis"]],
   ["Machine learning and data", ["Machine Learning", "Data analysis", "Logistic Regression", "Random Forest", "Google Forms"]],
 ];
 
@@ -170,29 +171,46 @@ export const responsibilities = [
   "End-to-end feature ownership",
   "Full-stack development",
   "Technical decision-making",
-  "Complex problem-solving",
   "Backend and frontend architecture",
   "Third-party and hardware integrations",
   "Production deployments",
-  "Junior developer guidance",
   "Vendor and OEM coordination",
 ];
+
+export const teamLeadership = {
+  en: [
+    ["Team of 15", "I manage 15 team members and keep their work coordinated."],
+    ["Guidance", "I guide them on technical decisions and on how to approach a task."],
+    ["Project support", "I help team members with their projects when they need it."],
+    ["Problem solving", "I work through difficult technical issues together with the team."],
+    ["Cross-department planning", "I plan and work with other departments on shared projects."],
+    ["Requirements", "I use functional requirements documents (FRDs) to agree on what will be built."],
+  ],
+  de: [
+    ["Team mit 15 Personen", "Ich leite 15 Teammitglieder und koordiniere ihre Arbeit."],
+    ["Anleitung", "Ich berate sie bei technischen Entscheidungen und beim Vorgehen."],
+    ["Projektunterstützung", "Ich helfe Teammitgliedern bei ihren Projekten, wenn sie Unterstützung brauchen."],
+    ["Problemlösung", "Schwierige technische Probleme löse ich gemeinsam mit dem Team."],
+    ["Abteilungsübergreifende Planung", "Gemeinsame Projekte plane und bearbeite ich mit anderen Abteilungen."],
+    ["Anforderungen", "Mit Dokumenten zu funktionalen Anforderungen (FRD) stimme ich ab, was entwickelt wird."],
+  ],
+};
 
 export const roles = [
   {
     title: "Senior Full-Stack Developer",
     dates: "Nov 2026 to now",
-    work: "Technical ownership, architecture and engineering decisions, production reliability, OEM coordination, planning and guidance for junior developers.",
+    work: "Technical ownership, architecture and engineering decisions, production reliability, OEM coordination and planning. Continuing to lead the team of 15.",
   },
   {
     title: "Full-Stack Developer",
     dates: "Jun 2025 to Oct 2026",
-    work: "End-to-end product features, FastAPI services, database-backed workflows, third-party API and service integrations, Docker deployments and production support.",
+    work: "Led and guided a team of 15 from the start of this role. End-to-end product features, FastAPI services, database-backed workflows, third-party API and service integrations, Docker deployments and production support.",
   },
   {
     title: "Junior UI Developer",
     dates: "Nov 2023 to May 2025",
-    work: "Responsive React and Redux interfaces, dashboards, reusable components, REST API integration and product workflows.",
+    work: "Responsive React and Redux interfaces, dashboards, reusable components, REST API integration and product workflows. Began handling team management towards the end of this role.",
   },
   {
     title: "Trainee UI Developer",
@@ -206,6 +224,10 @@ export const education = [
     dates: "2019 to 2022",
     title: "B.Tech, Computer Science & Engineering",
     awardedBy: "DBATU",
+    logos: [
+      { src: "/images/logos/diems.png", width: 429, height: 175, alt: "Deogiri Institute of Engineering and Management Studies" },
+      { src: "/images/logos/dbatu.png", width: 91, height: 130, alt: "Dr. Babasaheb Ambedkar Technological University" },
+    ],
     detail: "Deogiri Institute of Engineering and Management Studies",
     grade: "8.23/10 CGPA",
     study: "Data structures and algorithms, database systems, computer networks, operating systems, software engineering, web technologies, AI and machine learning, computer architecture and distributed systems.",
@@ -214,6 +236,10 @@ export const education = [
     dates: "2016 to 2019",
     title: "Diploma, Computer Engineering",
     awardedBy: "MSBTE",
+    logos: [
+      { src: "/images/logos/mgm.png", width: 480, height: 240, alt: "MGM’s Polytechnic, Mahatma Gandhi Mission" },
+      { src: "/images/logos/msbte.png", width: 111, height: 110, alt: "Maharashtra State Board of Technical Education" },
+    ],
     detail: "MGM’s Polytechnic",
     grade: "80.50%",
     study: "Programming, data structures, database systems, computer networks, web technology, software engineering, operating systems and computer hardware.",
@@ -226,6 +252,15 @@ export const award = {
   detail: "Recognized for professional contributions, performance and commitment to organizational objectives.",
 };
 
+// The title is shown as printed on the trophy.
+export const teamAward = {
+  title: "Best In\u2011house Product Development Award",
+  year: "2024–2025",
+  recipient: "GintiAI team, Integrated Active Monitoring",
+  detail: "Presented to the team behind GintiAI for setting a benchmark in excellence through collective dedication and hard work.",
+  image: { src: "/images/ginti-product-award.jpg", width: 1040, height: 1040 },
+};
+
 export const certifications = [
   "Front-end Web Development with React",
   "Blockchain Essentials",
@@ -236,9 +271,9 @@ export const certifications = [
 
 export const publication = {
   title: "Online Blood Bank Information System in Aurangabad",
-  detail: "Vol. 8, Issue 3, pp. 75–80 · ISSN 2278-1323 · 2019",
+  detail: "International Journal of Advanced Research in Computer Engineering & Technology (IJARCET), Vol. 8, Issue 3, March 2019, pp. 75–80, ISSN 2278-1323",
   summary: "Co-authored proposal for a centralized web platform connecting blood donors, blood banks and hospitals.",
-  authors: "Chetana B. Bhagat, Abhishek L. Pophale, Pratik R. Kulkarni, Sauradh S. Mahalankar, Abhishek R. Sarode",
+  authors: "Chetana B. Bhagat, Abhishek L. Pophale, Pratik R. Kulkarni, Sauradh S. Mahalankar, Abhishek S. Sarode",
 };
 
 export const languages = [["English", "C2"], ["Hindi", "C2"], ["Marathi", "Native"]];

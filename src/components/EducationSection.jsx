@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { education, languages } from "../data/portfolio";
 import { useLanguage } from "../i18n/LanguageProvider";
 
@@ -17,14 +18,15 @@ export default function EducationSection() {
         <h2>{t("education")}</h2>
       </div>
       <div className="education">
-        {education.map(({ dates, title, awardedBy, detail, grade, study }, index) => <article className="card" key={dates}>
+        {education.map(({ dates, title, awardedBy, detail, grade, study, logos }, index) => <article key={dates}>
+          <div className="education__logos">{logos.map((logo) => <Image key={logo.src} {...logo} alt={logo.alt} sizes="180px"/>)}</div>
           <p className="education__dates">{locale === "de" ? dates.replace("to", "bis") : dates}</p>
           <h3>{locale === "de" ? deEducation[index][0] : title}</h3>
           <p>{locale === "de" ? deEducation[index][1] : detail} · {awardedBy}</p>
           <p className="education__grade">{grade}</p>
           <p>{locale === "de" ? deEducation[index][2] : study}</p>
         </article>)}
-        <div className="card education__languages">
+        <div className="education__languages">
           <h3>{t("languagesTitle")}</h3>
           <ul className="tags">{languages.map(([name, level]) => <li key={name}>{locale === "de" ? ({ English: "Englisch", Hindi: "Hindi", Marathi: "Marathi" }[name]) : name}: {level === "Native" ? (locale === "de" ? "Muttersprache" : level) : level}</li>)}</ul>
         </div>

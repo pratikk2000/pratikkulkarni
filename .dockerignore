@@ -14,3 +14,8 @@ README.md
 .vscode
 .idea
 .DS_Store
+
+# Internal product documents
+*-README.md
+CMS_Admin_Readme.md
+/*.pdf

@@ -8,7 +8,7 @@ export default function ToolkitSection() {
   const { locale, t, term } = useLanguage();
   const [selected, setSelected] = useState(null);
   const active = projects.find(({ name }) => name === selected);
-  const deGroupTitles = ["Frontend", "Backend und APIs", "Datenbanken und Speicher", "Messaging und Integrationen", "DevOps und Werkzeuge", "Technische Führung", "Machine Learning und Daten"];
+  const deGroupTitles = ["Frontend", "Backend und APIs", "Datenbanken und Speicher", "Messaging und Integrationen", "DevOps und Werkzeuge", "Führung und Management", "Anforderungen", "Machine Learning und Daten"];
 
   return <section id="toolkit" className="section section--alt">
     <div className="wrap">
@@ -26,7 +26,7 @@ export default function ToolkitSection() {
         >{name}</button>)}
       </div>
       <dl className="toolkit__groups">
-        {skillGroups.map(([title, skills], index) => <div className="card" key={title}>
+        {skillGroups.map(([title, skills], index) => <div key={title}>
           <dt>{locale === "de" ? deGroupTitles[index] : title}</dt>
           <dd><ul>
             {skills.map((skill) => <li key={skill} data-state={!active ? undefined : active.stack.includes(skill) ? "on" : "off"}>{term(skill)}</li>)}

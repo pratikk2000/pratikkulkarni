@@ -27,15 +27,22 @@ Google Fonts are downloaded at build time and served from the site itself, so th
 | Projects, roles, skills, education, award, publication, certifications, contact links | `src/data/portfolio.js` |
 | Section headings and introductions | The section's file in `src/components/` |
 | Capability cards | `src/components/CapabilitiesSection.jsx` |
+| Case study text (English and German), device counts, reports and technology layers | `src/data/caseStudies.js` |
+| Interface text and German translations | `src/i18n/translations.js` |
+| Project logos, sign-in screens | `src/components/ProjectLogo.jsx`, `src/components/ProjectScreen.jsx`, files in `public/images/` |
+| College, university and board logos | `logos` under `education` in `src/data/portfolio.js` |
+| LinkedIn and Gmail logos and links | `src/components/BrandIcons.jsx`, `src/components/ContactSection.jsx` |
 | Colours, type and layout | `src/styles.css` (tokens at the top) |
 | Project card and case study page | `src/components/ProjectCard.jsx`, `src/components/CaseStudy.jsx` |
-| Interactive project illustrations | `src/components/visuals/` |
+| Animated steps and illustrations in the case studies | `src/components/SystemFlow.jsx`, `src/components/visuals/` |
 | Page metadata, social image, icon | `app/` |
 | Resume | `public/Resume.pdf` |
 
-The project illustrations use simulated data. They are not product screenshots.
+The pictures of the work products show their sign-in pages only. The illustrations use simulated data.
 
-Every project in `portfolio.js` gets a card and a case study at `/projects/<slug>`. A project with a `signal` is professional, and the signal picks its illustration in `ProjectVisual.jsx`. A project without one is academic and needs a `flow` for its diagram. Add `demo: "https://..."` to show a Live Demo link. To make a tool light up under Technical skills, use the same name in the project's `stack` and in `skillGroups`.
+Do not add the internal project READMEs or reports to this repository: they hold company and personal contact details. Git and Docker ignore them in the root folder as a safeguard.
+
+Every project in `portfolio.js` gets a card and a case study at `/projects/<slug>`. A project with a `signal` is professional, and the signal picks its illustration in `ProjectVisual.jsx`. A project without one is academic and needs a `flow` for its diagram. Each project also needs a logo in `ProjectLogo.jsx` and an entry in `caseStudies.js`; a professional one needs a picture in `ProjectScreen.jsx`. Add `demo: "https://..."` to show a Live Demo link. To make a tool light up under Technical skills, use the same name in the project's `stack` and in `skillGroups`.
 
 ## Deploy
 

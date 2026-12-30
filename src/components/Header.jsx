@@ -43,7 +43,7 @@ export default function Header({ current }) {
 
   return <header className="topbar" ref={header}>
     <div className="wrap topbar__inner">
-      <Link className="wordmark" href="/#home" aria-label={`${profile.name}, ${t("home")}`} onClick={closeMenu}><span aria-hidden="true">PK</span><b>{profile.name}</b></Link>
+      <Link className="wordmark" href="/#home" aria-label={`${profile.name}, ${t("home")}`} onClick={closeMenu}>{profile.name}</Link>
       <div className="topbar__actions">
         <button
           className="language-toggle"
@@ -77,6 +77,5 @@ export default function Header({ current }) {
         >{[t("home"), t("projects"), t("expertise"), t("experience"), t("skills"), t("education"), t("contact")][index]}</Link>)}
       </nav>
     </div>
-    <div className="topbar__progress" aria-hidden="true"/>
   </header>;
 }

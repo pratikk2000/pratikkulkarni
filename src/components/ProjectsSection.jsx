@@ -20,7 +20,7 @@ export default function ProjectsSection() {
       <div className="group-head">
         <h2>{t("personalProjects")}</h2>
       </div>
-      <div className="projects projects--three">
+      <div className="projects projects--academic">
         {academicProjects.map((project) => <ProjectCard key={project.slug} project={project}/>)}
       </div>
     </div>

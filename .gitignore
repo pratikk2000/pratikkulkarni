@@ -27,3 +27,8 @@ Thumbs.db
 .cache/
 .vite/
 *.tsbuildinfo
+
+# Internal product documents and reports: source material only, never publish
+/*-README.md
+/CMS_Admin_Readme.md
+/*.pdf

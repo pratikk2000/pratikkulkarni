@@ -1,10 +1,10 @@
-import { Inter } from "next/font/google";
+import { Libre_Franklin } from "next/font/google";
 import { profile } from "../src/data/portfolio";
 import { siteUrl } from "../src/data/site";
 import { LanguageProvider } from "../src/i18n/LanguageProvider";
 import "../src/styles.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const franklin = Libre_Franklin({ subsets: ["latin"], variable: "--font-franklin" });
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -44,7 +44,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#080D18",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -81,7 +81,7 @@ const startAtTop = `if (location.pathname === "/" && performance.getEntriesByTyp
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={franklin.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       {/* Browser extensions add attributes to these tags before React starts; that is not a bug here. */}
       <head suppressHydrationWarning/>
       <body suppressHydrationWarning>
