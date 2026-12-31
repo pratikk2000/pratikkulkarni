@@ -16,6 +16,9 @@ export const navigation = [
   ["Contact", "contact"],
 ];
 
+// Forward deployed engineering skills, used on every professional project.
+export const fdeSkills = ["Requirement gathering", "Requirement analysis", "Direct customer work", "System integration", "Production rollout"];
+
 // `slug` is the case study address. Add `demo: "https://..."` to a project to show a Live Demo link.
 export const projects = [
   {
@@ -35,7 +38,7 @@ export const projects = [
     kind: "Professional",
     summary: "A real-time retail analytics platform for customer footfall, gender demographics and group counts.",
     contribution: "Managed major delivery across backend APIs, frontend integration and production deployment. Integrated two custom IoT devices, coordinated with OEMs, implemented MQTT data ingestion and device configuration through CMS Admin.",
-    stack: ["React.js", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "MQTT", "InfluxDB", "Docker", "Deployment", "Device integrations", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "MQTT", "InfluxDB", "Docker", "Deployment", "Device integrations", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning", "Project coordination", ...fdeSkills],
   },
   {
     name: "NetraAI",
@@ -54,7 +57,7 @@ export const projects = [
     kind: "Professional",
     summary: "A platform for managing connected surveillance camera image feeds and monitoring workflows.",
     contribution: "Contributed camera OEM integrations, monitoring interfaces, backend APIs, reporting, ticket management and time-lapse features. Worked across frontend, backend, storage and deployment.",
-    stack: ["React.js", "Redux", "Python", "FastAPI", "RabbitMQ", "MongoDB", "MinIO / S3", "PostgreSQL", "Docker", "Deployment", "Camera integration", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "RabbitMQ", "MongoDB", "MinIO / S3", "PostgreSQL", "Docker", "Deployment", "Camera integration", "OEM coordination", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning", "Project coordination", ...fdeSkills],
   },
   {
     name: "SentrixAI",
@@ -72,7 +75,7 @@ export const projects = [
     kind: "Professional",
     summary: "An alert monitoring system for intrusion panels connected and configured through CMS Admin.",
     contribution: "Contributed to security event processing, real-time alert interfaces and backend services. Built alert acknowledgement and reset workflows, with SMS and email notifications to support response.",
-    stack: ["React.js", "Redux", "Python", "FastAPI", "WebSocket", "PostgreSQL", "RabbitMQ", "Docker", "Intrusion panel integration", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "WebSocket", "PostgreSQL", "RabbitMQ", "Docker", "Intrusion panel integration", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning", "Project coordination", ...fdeSkills],
   },
   {
     name: "CMS Admin",
@@ -90,7 +93,7 @@ export const projects = [
     kind: "Professional",
     summary: "A centralized administration portal to configure cameras, intrusion panels and people-counting devices.",
     contribution: "Developed device configuration interfaces, dashboards, reports and management workflows. The portal provides the administration layer for connected products, including panels monitored by SentrixAI.",
-    stack: ["React.js", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "Docker", "MongoDB", "Device integrations", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning"],
+    stack: ["React.js", "Redux", "Python", "FastAPI", "PostgreSQL", "RabbitMQ", "Docker", "MongoDB", "Device integrations", "Git", "GitHub", "Postman", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning", "Project coordination", ...fdeSkills],
   },
   {
     name: "YourHelp",
@@ -136,19 +139,19 @@ export const projects = [
     category: "Machine learning and educational research",
     kind: "Academic project, 2021",
     summary: "A machine learning-based study of social media use and its relationship to students’ personal lives, behaviour and academic performance.",
-    contribution: "Collected survey responses through Google Forms (274 records, 13 attributes), then explored supervised classification to identify usage patterns and predict potential effects. Examined positive outcomes such as learning and communication alongside distraction, excessive use and behavioural changes.",
+    contribution: "Collected survey responses through Google Forms (274 records, 13 attributes), then applied supervised classification to identify usage patterns and predict potential effects. Examined positive outcomes such as learning and communication alongside distraction, excessive use and behavioural changes.",
     details: [
       "Analysed platform preferences, time spent and communication habits",
       "Preprocessed survey data and examined patterns and relationships",
-      "Considered Logistic Regression as the primary proposed classifier",
-      "Explored Random Forest as an alternative classification approach",
+      "Applied Logistic Regression as the main classification method",
+      "Applied Random Forest as an alternative classification method",
       "Studied possible effects on personal life and academic performance",
     ],
     stack: ["Machine Learning", "Data analysis", "Logistic Regression", "Random Forest", "Google Forms"],
   },
 ];
 
-const nonTechnical = new Set(["Device integrations", "Camera integration", "Intrusion panel integration", "OEM coordination", "Git", "GitHub", "Postman", "Deployment", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning"]);
+const nonTechnical = new Set([...fdeSkills, "Device integrations", "Camera integration", "Intrusion panel integration", "OEM coordination", "Git", "GitHub", "Postman", "Deployment", "Production support", "Technical planning", "Solution design", "Team coordination", "Mentoring", "Cross-functional collaboration", "Leadership", "Team management", "Problem solving", "Cross-department planning", "Project coordination"]);
 /** The languages, frameworks and services in a project's stack, without practices and general tools. */
 export const technologies = ({ stack }) => stack.filter((item) => !nonTechnical.has(item));
 
@@ -157,13 +160,13 @@ export const academicProjects = projects.filter(({ signal }) => !signal);
 
 // Skill names match the names used in each project's `stack`, so the toolkit can highlight them.
 export const skillGroups = [
+  ["Management skills", ["Team management", "Leadership", "Project coordination", "Cross-department planning", "Problem solving", "Mentoring", "Team coordination", "Technical planning", "Solution design", "Cross-functional collaboration"]],
+  ["Forward deployed engineering (FDE)", fdeSkills],
   ["Frontend", ["React.js", "Redux", "JavaScript", "HTML", "CSS", "Bootstrap"]],
   ["Backend and APIs", ["Python", "FastAPI", "Node.js", "REST APIs", "PHP"]],
   ["Databases and storage", ["PostgreSQL", "MySQL", "MongoDB", "InfluxDB", "MinIO / S3"]],
   ["Messaging and integrations", ["RabbitMQ", "MQTT", "WebSocket", "Device integrations", "Camera integration", "Intrusion panel integration", "OEM coordination"]],
   ["DevOps and tools", ["Docker", "Deployment", "Git", "GitHub", "Postman", "Production support"]],
-  ["Leadership and management", ["Leadership", "Team management", "Problem solving", "Cross-department planning", "Team coordination", "Mentoring", "Technical planning", "Solution design", "Cross-functional collaboration"]],
-  ["Requirements", ["FRD (Functional Requirements Document)", "Requirement gathering", "Requirement analysis"]],
   ["Machine learning and data", ["Machine Learning", "Data analysis", "Logistic Regression", "Random Forest", "Google Forms"]],
 ];
 
@@ -175,24 +178,30 @@ export const responsibilities = [
   "Third-party and hardware integrations",
   "Production deployments",
   "Vendor and OEM coordination",
+  "Team leadership and guidance",
+  "Project and cross-department planning",
 ];
 
-export const teamLeadership = {
+export const management = {
   en: [
     ["Team of 15", "I manage 15 team members and keep their work coordinated."],
     ["Guidance", "I guide them on technical decisions and on how to approach a task."],
     ["Project support", "I help team members with their projects when they need it."],
     ["Problem solving", "I work through difficult technical issues together with the team."],
     ["Cross-department planning", "I plan and work with other departments on shared projects."],
-    ["Requirements", "I use functional requirements documents (FRDs) to agree on what will be built."],
+    ["Requirements", "I clarify what is needed before work starts, so the team knows what to build."],
+    ["Customers", "I work directly with customers and take their needs back to the team."],
+    ["Vendors and OEMs", "I coordinate with vendors and device manufacturers on integrations."],
   ],
   de: [
     ["Team mit 15 Personen", "Ich leite 15 Teammitglieder und koordiniere ihre Arbeit."],
     ["Anleitung", "Ich berate sie bei technischen Entscheidungen und beim Vorgehen."],
     ["Projektunterstützung", "Ich helfe Teammitgliedern bei ihren Projekten, wenn sie Unterstützung brauchen."],
     ["Problemlösung", "Schwierige technische Probleme löse ich gemeinsam mit dem Team."],
-    ["Abteilungsübergreifende Planung", "Gemeinsame Projekte plane und bearbeite ich mit anderen Abteilungen."],
-    ["Anforderungen", "Mit Dokumenten zu funktionalen Anforderungen (FRD) stimme ich ab, was entwickelt wird."],
+    ["Abteilungs\u00adübergreifende Planung", "Gemeinsame Projekte plane und bearbeite ich mit anderen Abteilungen."],
+    ["Anforderungen", "Vor Beginn der Arbeit kläre ich, was gebraucht wird, damit das Team weiß, was zu entwickeln ist."],
+    ["Kunden", "Ich arbeite direkt mit Kunden und bringe ihre Anforderungen ins Team."],
+    ["Lieferanten und OEMs", "Ich stimme Integrationen mit Lieferanten und Geräteherstellern ab."],
   ],
 };
 
@@ -210,7 +219,7 @@ export const roles = [
   {
     title: "Junior UI Developer",
     dates: "Nov 2023 to May 2025",
-    work: "Responsive React and Redux interfaces, dashboards, reusable components, REST API integration and product workflows. Began handling team management towards the end of this role.",
+    work: "Responsive React and Redux interfaces, dashboards, reusable components, REST API integration and product workflows.",
   },
   {
     title: "Trainee UI Developer",
@@ -246,18 +255,13 @@ export const education = [
   },
 ];
 
+// One award with two titles. `product` is shown as printed on the trophy.
 export const award = {
+  product: "Best In\u2011house Product Development Award",
+  productDe: "Auszeichnung für die beste interne Produktentwicklung",
   year: "2024–2025",
   company: "Integrated Active Monitoring Pvt. Ltd., Pune",
-  detail: "Recognized for professional contributions, performance and commitment to organizational objectives.",
-};
-
-// The title is shown as printed on the trophy.
-export const teamAward = {
-  title: "Best In\u2011house Product Development Award",
-  year: "2024–2025",
-  recipient: "GintiAI team, Integrated Active Monitoring",
-  detail: "Presented to the team behind GintiAI for setting a benchmark in excellence through collective dedication and hard work.",
+  detail: "Recognized for professional contributions, performance and commitment, and for the work of the GintiAI team, which set a benchmark in excellence through collective dedication and hard work.",
   image: { src: "/images/ginti-product-award.jpg", width: 1040, height: 1040 },
 };
 
@@ -272,6 +276,7 @@ export const certifications = [
 export const publication = {
   title: "Online Blood Bank Information System in Aurangabad",
   detail: "International Journal of Advanced Research in Computer Engineering & Technology (IJARCET), Vol. 8, Issue 3, March 2019, pp. 75–80, ISSN 2278-1323",
+  detailDe: "International Journal of Advanced Research in Computer Engineering & Technology (IJARCET), Band 8, Heft 3, März 2019, S. 75–80, ISSN 2278-1323",
   summary: "Co-authored proposal for a centralized web platform connecting blood donors, blood banks and hospitals.",
   authors: "Chetana B. Bhagat, Abhishek L. Pophale, Pratik R. Kulkarni, Sauradh S. Mahalankar, Abhishek S. Sarode",
 };

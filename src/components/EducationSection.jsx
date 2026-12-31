@@ -9,8 +9,8 @@ export default function EducationSection() {
   const { locale, t } = useLanguage();
   // Degree names stay as awarded: a German "Diplom" is a university degree, which a Diploma is not.
   const deEducation = [
-    ["B.Tech, Computer Science & Engineering (Informatik)", "Deogiri Institute of Engineering and Management Studies", "Datenstrukturen und Algorithmen, Datenbanksysteme, Computernetze, Betriebssysteme, Software Engineering, Webtechnologien, KI und Machine Learning, Computerarchitektur und verteilte Systeme."],
-    ["Diploma, Computer Engineering (Technische Informatik)", "MGM’s Polytechnic", "Programmierung, Datenstrukturen, Datenbanksysteme, Computernetze, Webtechnologien, Software Engineering, Betriebssysteme und Computerhardware."],
+    ["B.Tech, Computer Science & Engineering (Informatik)", "Deogiri Institute of Engineering and Management Studies", "Datenstrukturen und Algorithmen, Datenbanksysteme, Computernetze, Betriebssysteme, Softwaretechnik, Webtechnologien, KI und maschinelles Lernen, Computerarchitektur und verteilte Systeme."],
+    ["Diploma, Computer Engineering (Technische Informatik)", "MGM’s Polytechnic", "Programmierung, Datenstrukturen, Datenbanksysteme, Computernetze, Webtechnologien, Softwaretechnik, Betriebssysteme und Computerhardware."],
   ];
   return <section id="education" className="section">
     <div className="wrap">
@@ -23,7 +23,7 @@ export default function EducationSection() {
           <p className="education__dates">{locale === "de" ? dates.replace("to", "bis") : dates}</p>
           <h3>{locale === "de" ? deEducation[index][0] : title}</h3>
           <p>{locale === "de" ? deEducation[index][1] : detail} · {awardedBy}</p>
-          <p className="education__grade">{grade}</p>
+          <p className="education__grade">{locale === "de" ? grade.replace(".", ",").replace("%", " %") : grade}</p>
           <p>{locale === "de" ? deEducation[index][2] : study}</p>
         </article>)}
         <div className="education__languages">

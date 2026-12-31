@@ -13,10 +13,12 @@ import LeadershipSection from "./components/LeadershipSection";
 import ProjectsSection from "./components/ProjectsSection";
 import SectionGuide from "./components/SectionGuide";
 import ToolkitSection from "./components/ToolkitSection";
+import { usePageTitle } from "./hooks/usePageTitle";
 import { useLanguage } from "./i18n/LanguageProvider";
 
 export default function App() {
   const { t } = useLanguage();
+  usePageTitle("Pratik Kulkarni — Senior Full-Stack Developer", "Pratik Kulkarni — Senior Full-Stack-Entwickler");
   return <>
     <a className="skip-link" href="#main">{t("skip")}</a>
     <Header/>

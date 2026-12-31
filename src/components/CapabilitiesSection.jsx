@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { management } from "../data/portfolio";
+import Pairs from "./Pairs";
 import { useLanguage } from "../i18n/LanguageProvider";
 
 const capabilities = [
@@ -11,8 +13,7 @@ const capabilities = [
   ["Database Design", "Relational and document data with PostgreSQL, MySQL and MongoDB."],
   ["Device Integrations", "Cameras, intrusion panels and people-counting devices, coordinated with OEMs."],
   ["Messaging Systems", "RabbitMQ, MQTT and WebSocket for device data and real-time alerts."],
-  ["Deployment & Maintenance", "Docker deployments, production support and troubleshooting."],
-  ["Technical Leadership", "Leading and guiding a team of 15, with planning across departments."],
+  ["Forward Deployed Engineering (FDE)", "Working directly with customers, from requirements and integration through Docker deployment to production support."],
 ];
 
 export default function CapabilitiesSection() {
@@ -25,8 +26,7 @@ export default function CapabilitiesSection() {
     ["Datenbankdesign", "Relationale und dokumentenbasierte Daten mit PostgreSQL, MySQL und MongoDB."],
     ["Geräteintegration", "Kameras, Einbruchmeldezentralen und Personen-Zählgeräte in Abstimmung mit OEMs."],
     ["Messaging-Systeme", "RabbitMQ, MQTT und WebSocket für Gerätedaten und Echtzeit-Alarme."],
-    ["Deployment und Wartung", "Docker-Deployments, Produktionssupport und Fehlersuche."],
-    ["Technische Führung", "Leitung und Anleitung eines Teams mit 15 Personen, mit abteilungsübergreifender Planung."],
+    ["Forward Deployed Engineering (FDE)", "Direkte Arbeit mit Kunden, von Anforderungen und Integration über Docker-Deployments bis zum Produktionssupport."],
   ];
   return <section id="capabilities" className="section section--alt">
     <div className="wrap">
@@ -34,9 +34,16 @@ export default function CapabilitiesSection() {
         <h2>{t("expertiseTitle")}</h2>
         <p>{t("expertiseIntro")}</p>
       </div>
-      <dl className="pairs pairs--three">
-        {(locale === "de" ? deCapabilities : capabilities).map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
-      </dl>
+      <div className="sides">
+        <div>
+          <h3>{t("technologySide")}</h3>
+          <Pairs items={locale === "de" ? deCapabilities : capabilities}/>
+        </div>
+        <div>
+          <h3>{t("managementSide")}</h3>
+          <Pairs items={management[locale]}/>
+        </div>
+      </div>
     </div>
   </section>;
 }

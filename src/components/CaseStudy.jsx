@@ -7,17 +7,15 @@ import { caseStudies } from "../data/caseStudies";
 import { projects } from "../data/portfolio";
 import Footer from "./Footer";
 import Header from "./Header";
+import Pairs from "./Pairs";
 import ProjectLogo from "./ProjectLogo";
 import ProjectScreen from "./ProjectScreen";
 import ProjectVisual from "./ProjectVisual";
 import ScaleFigures from "./ScaleFigures";
 import SystemFlow from "./SystemFlow";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { deProjects } from "../i18n/translations";
-
-const Pairs = ({ items }) => <dl className="pairs">
-  {items.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
-</dl>;
 
 export default function CaseStudy({ project }) {
   const { locale, t, term } = useLanguage();
@@ -27,6 +25,9 @@ export default function CaseStudy({ project }) {
   const { problem, people, steps, features, team, scale, reports } = caseStudies[slug][locale];
   // `project` comes from the server page as a copy, so it has to be found by its slug.
   const next = projects[(projects.findIndex((item) => item.slug === slug) + 1) % projects.length];
+
+  const nextName = (locale === "de" && deProjects[next.slug].name) || next.name;
+  usePageTitle(`${project.name} case study | Pratik Kulkarni`, `Fallstudie: ${name} | Pratik Kulkarni`);
 
   return <>
     <a className="skip-link" href="#main">{t("skip")}</a>
@@ -100,7 +101,7 @@ export default function CaseStudy({ project }) {
         </section>
 
         <nav className="study__next" aria-label={t("more")}>
-          <Link className="text-link" href={`/projects/${next.slug}`}>{t("nextProject")}: {next.name} <ArrowRight size={17}/></Link>
+          <Link className="text-link" href={`/projects/${next.slug}`}>{t("nextProject")}: {nextName} <ArrowRight size={17}/></Link>
         </nav>
       </div>
     </main>

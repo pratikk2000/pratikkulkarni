@@ -4,9 +4,8 @@ import Image from "next/image";
 const images = {
   gintiai: { src: "/images/logos/ginti.png", width: 276, height: 160, alt: "Ginti", ground: "#f5f7f9" },
   sentrixai: { src: "/images/logos/sentrix.png", width: 620, height: 192, alt: "Sentrix AI", ground: "#0a0a0a" },
-  // These two products carry the company's logo.
-  netraai: { src: "/images/logos/iam.png", width: 352, height: 250, alt: "Integrated Active Monitoring", ground: "#ffffff" },
-  "cms-admin": { src: "/images/logos/iam.png", width: 352, height: 250, alt: "Integrated Active Monitoring", ground: "#ffffff" },
+  // The employer, shown once in the experience section. NetraAI and CMS Admin have no logo of their own.
+  iam: { src: "/images/logos/iam.png", width: 352, height: 250, alt: "Integrated Active Monitoring", ground: "#ffffff" },
 };
 
 // Original marks drawn for the academic projects.
@@ -32,5 +31,6 @@ export default function ProjectLogo({ slug }) {
     const { ground, ...props } = image;
     return <span className="logo-tile" style={{ background: ground }}><Image {...props} sizes="200px"/></span>;
   }
+  if (!marks[slug]) return null;
   return <svg className="logo-mark" viewBox="0 0 48 48" width="60" height="60" aria-hidden="true">{marks[slug]}</svg>;
 }

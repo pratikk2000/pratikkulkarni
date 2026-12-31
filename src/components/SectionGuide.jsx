@@ -57,7 +57,7 @@ export default function SectionGuide() {
       aria-expanded={open}
       onClick={() => setOpen((value) => !value)}
     >
-      <Image src="/images/pratik-kulkarni.png" alt="" width={56} height={56}/>
+      <Image src="/images/Avatar.png" alt="" width={56} height={56}/>
     </button>
   </aside>;
 }

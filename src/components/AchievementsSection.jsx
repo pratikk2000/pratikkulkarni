@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { award, certifications, publication, teamAward } from "../data/portfolio";
+import { award, certifications, publication } from "../data/portfolio";
 import { useLanguage } from "../i18n/LanguageProvider";
 
 // Certificate and publication titles are shown as issued, in every language.
@@ -15,18 +15,11 @@ export default function AchievementsSection() {
       </div>
       <div className="education">
         <article className="award" id="award">
+          <Image {...award.image} alt={t("trophyAlt")} sizes="260px"/>
           <div>
-            <h3>{t("employeeOfYear")}, {t("fiscalYear")} {award.year}</h3>
-            <p className="award__company">{award.company}</p>
-            <p>{locale === "de" ? "Für berufliche Leistungen, Performance und Engagement für die Unternehmensziele ausgezeichnet." : award.detail}</p>
-          </div>
-        </article>
-        <article className="award award--photo">
-          <Image {...teamAward.image} alt={t("trophyAlt")} sizes="260px"/>
-          <div>
-            <h3>{teamAward.title}, {t("fiscalYear")} {teamAward.year}</h3>
-            <p className="award__company">{locale === "de" ? "GintiAI-Team, Integrated Active Monitoring" : teamAward.recipient}</p>
-            <p>{locale === "de" ? "Verliehen an das Team hinter GintiAI, das mit gemeinsamem Engagement und harter Arbeit Maßstäbe gesetzt hat." : teamAward.detail}</p>
+            <h3>{t("employeeOfYear")} & {locale === "de" ? award.productDe : award.product}</h3>
+            <p className="award__company">{award.company}, {t("fiscalYear")} {award.year}</p>
+            <p>{locale === "de" ? "Ausgezeichnet für berufliche Leistungen, Performance und Engagement sowie für die Arbeit des GintiAI-Teams, das mit gemeinsamem Einsatz und harter Arbeit Maßstäbe gesetzt hat." : award.detail}</p>
           </div>
         </article>
         <article>
@@ -37,7 +30,7 @@ export default function AchievementsSection() {
           <h3>{t("publicationTitle")}</h3>
           <p className="education__strong">{publication.title}</p>
           <p>{locale === "de" ? "Gemeinsam erstellter Vorschlag für eine zentrale Webplattform, die Blutspender, Blutbanken und Krankenhäuser verbindet." : publication.summary}</p>
-          <p>{publication.detail}</p>
+          <p>{locale === "de" ? publication.detailDe : publication.detail}</p>
           <p>{t("authors")}: {publication.authors}</p>
         </article>
       </div>

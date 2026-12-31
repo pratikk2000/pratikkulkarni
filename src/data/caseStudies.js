@@ -1,3 +1,5 @@
+import { fdeSkills } from "./portfolio";
+
 // Case study text, by project slug and language.
 // The work products are confidential: keep vendor names, customers, addresses, internal
 // structure and security details out of this file. The device and site counts in `scale` are
@@ -78,7 +80,7 @@ export const caseStudies = {
         ["Mobile App", "Kundenfrequenz für Verantwortliche, die vor Ort unterwegs sind."],
       ],
     },
-    tech: [["Web", ["React.js", "Redux Toolkit", "Ant Design", "Tailwind CSS", "ECharts"]], ["Mobile", ["React Native", "Expo"]], ["Backend", ["Python", "FastAPI"]], ["Messaging", ["RabbitMQ", "MQTT"]], ["Data", ["PostgreSQL", "InfluxDB"]], ["Operations", ["Docker", "Nginx", "Prometheus"]]],
+    tech: [["Web", ["React.js", "Redux Toolkit", "Ant Design", "Tailwind CSS", "ECharts"]], ["Mobile", ["React Native", "Expo"]], ["Backend", ["Python", "FastAPI"]], ["Messaging", ["RabbitMQ", "MQTT"]], ["Data", ["PostgreSQL", "InfluxDB"]], ["Operations", ["Docker", "Nginx", "Prometheus"]], ["Forward deployed engineering (FDE)", fdeSkills]],
   },
   netraai: {
     en: {
@@ -157,7 +159,7 @@ export const caseStudies = {
         ["Drei Sprachen", "Die Oberfläche ist auf Englisch, Hindi und Marathi verfügbar."],
       ],
     },
-    tech: [["Web", ["React.js", "Redux Toolkit", "Ant Design", "Vite"]], ["Backend", ["Python", "FastAPI"]], ["Messaging", ["RabbitMQ"]], ["Data", ["PostgreSQL", "MongoDB", "MinIO"]], ["Video and AI", ["FFmpeg", "OpenCV", "PaddlePaddle"]], ["Operations", ["Docker", "Nginx", "Prometheus"]]],
+    tech: [["Web", ["React.js", "Redux Toolkit", "Ant Design", "Vite"]], ["Backend", ["Python", "FastAPI"]], ["Messaging", ["RabbitMQ"]], ["Data", ["PostgreSQL", "MongoDB", "MinIO"]], ["Video and AI", ["FFmpeg", "OpenCV", "PaddlePaddle"]], ["Operations", ["Docker", "Nginx", "Prometheus"]], ["Forward deployed engineering (FDE)", fdeSkills]],
   },
   sentrixai: {
     en: {
@@ -232,7 +234,7 @@ export const caseStudies = {
         ["Keine Duplikate", "Fehlgeschlagene Zustellungen werden wiederholt, bereits eingegangene Ereignisse nicht doppelt angezeigt."],
       ],
     },
-    tech: [["Web", ["React.js", "Redux"]], ["Backend", ["Python", "FastAPI", "Pydantic", "WebSocket"]], ["Messaging", ["RabbitMQ"]], ["Data", ["PostgreSQL", "Redis", "InfluxDB"]], ["Operations", ["Docker", "Prometheus"]]],
+    tech: [["Web", ["React.js", "Redux"]], ["Backend", ["Python", "FastAPI", "Pydantic", "WebSocket"]], ["Messaging", ["RabbitMQ"]], ["Data", ["PostgreSQL", "Redis", "InfluxDB"]], ["Operations", ["Docker", "Prometheus"]], ["Forward deployed engineering (FDE)", fdeSkills]],
   },
   "cms-admin": {
     en: {
@@ -311,7 +313,7 @@ export const caseStudies = {
         ["Änderungsprotokoll", "Wer hat was, wann und warum geändert."],
       ],
     },
-    tech: [["Web", ["React.js", "Redux", "Ant Design"]], ["Backend", ["Python", "FastAPI", "SQLAlchemy"]], ["Messaging", ["RabbitMQ"]], ["Data", ["PostgreSQL", "TimescaleDB", "InfluxDB", "MongoDB"]], ["Operations", ["Docker", "Nginx"]]],
+    tech: [["Web", ["React.js", "Redux", "Ant Design"]], ["Backend", ["Python", "FastAPI", "SQLAlchemy"]], ["Messaging", ["RabbitMQ"]], ["Data", ["PostgreSQL", "TimescaleDB", "InfluxDB", "MongoDB"]], ["Operations", ["Docker", "Nginx"]], ["Forward deployed engineering (FDE)", fdeSkills]],
   },
   yourhelp: {
     en: {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { navigation, profile } from "../data/portfolio";
 import { useActiveSection } from "../hooks/useActiveSection";
+import Logo from "./Logo";
 import { useLanguage } from "../i18n/LanguageProvider";
 
 // Sections without a link of their own highlight the one before them.
@@ -43,7 +44,7 @@ export default function Header({ current }) {
 
   return <header className="topbar" ref={header}>
     <div className="wrap topbar__inner">
-      <Link className="wordmark" href="/#home" aria-label={`${profile.name}, ${t("home")}`} onClick={closeMenu}>{profile.name}</Link>
+      <Link className="wordmark" href="/#home" aria-label={`${profile.name}, ${t("home")}`} onClick={closeMenu}><Logo/>{profile.name}</Link>
       <div className="topbar__actions">
         <button
           className="language-toggle"

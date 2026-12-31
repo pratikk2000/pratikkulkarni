@@ -13,10 +13,11 @@ export const metadata = {
     template: "%s | Pratik Kulkarni",
   },
   description:
-    "Pratik Kulkarni is a Senior Full-Stack Developer in Pune building React, FastAPI, IoT, API integration and enterprise product solutions.",
+    "Pratik Kulkarni is a Senior Full-Stack Developer in Pune who builds React, FastAPI and IoT products and leads a team of 15.",
   keywords: [
     "Pratik Kulkarni",
     "Senior Full-Stack Developer",
+    "Forward Deployed Engineer",
     "React Developer",
     "FastAPI Developer",
     "Pune Developer",
@@ -30,12 +31,12 @@ export const metadata = {
     url: siteUrl,
     title: "Pratik Kulkarni — Senior Full-Stack Developer",
     description:
-      "Full-stack engineering, technical leadership, IoT integrations and production product delivery.",
+      "Full-stack engineering, IoT integrations and team management: building software and leading the team behind it.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Pratik Kulkarni — Senior Full-Stack Developer",
-    description: "Full-stack engineering, technical leadership and production product delivery.",
+    description: "Full-stack engineering and team management: building software and leading the team behind it.",
   },
   robots: {
     index: true,
